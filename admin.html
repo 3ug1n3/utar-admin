@@ -449,6 +449,7 @@
                         <span>📝 Student Feedback${blockTag}${wifiStatusTag} • ${new Date(Number(d.timestamp) || Date.now()).toLocaleString()}</span>
                     </div>
                     <div class="post-text">${escapeHtml(d.content || 'No text typed (Status report only)')}</div>
+                    ${(typeof d.photo === 'string' && /^[A-Za-z0-9+/=]+$/.test(d.photo)) ? `<a href="data:image/jpeg;base64,${d.photo}" target="_blank"><img src="data:image/jpeg;base64,${d.photo}" alt="Feedback photo" style="max-width:100%;max-height:320px;border-radius:12px;margin-top:10px;display:block"></a>` : ''}
                     <div class="action-row">
                         <button class="btn-delete" onclick="deleteDocument('feedback', '${item.id}')">Delete Feedback 🗑️</button>
                     </div>
